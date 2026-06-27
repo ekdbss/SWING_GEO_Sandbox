@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO Sandbox</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      background: #f8fafc;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .brand-logo {
+      font-weight: 900;
+      font-size: 22px;
+      color: #111827;
+    }
+
+    .hero {
+      padding: 48px 36px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #eff6ff 100%);
+      border: 1px solid #e0e7ff;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero .subtitle {
+      font-size: 22px;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 820px;
+      color: #374151;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .feature-card, .panel, .result-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature-card {
+      padding: 22px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    .panel {
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      color: #6b7280;
+      margin: 0 0 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font: inherit;
+      background: #ffffff;
+      outline: none;
+      transition: 0.15s border, 0.15s box-shadow;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+    }
+
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.15s transform, 0.15s opacity;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .primary {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .secondary {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .ghost {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .result-section {
+      display: none;
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 34px 24px;
+      margin-bottom: 18px;
+    }
+
+    .score-label {
+      color: #6b7280;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .score-number {
+      font-size: 78px;
+      line-height: 1;
+      font-weight: 950;
+      color: #4f46e5;
+      letter-spacing: -0.05em;
+    }
+
+    .score-grade {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border: 2px solid #4f46e5;
+      color: #4f46e5;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .criteria-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .criteria-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .criteria-name {
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .criteria-score {
+      font-weight: 950;
+      color: #4f46e5;
+      font-size: 22px;
+    }
+
+    .criteria-card p {
+      margin: 0 0 8px;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    .tip {
+      font-size: 13px;
+      color: #6d28d9;
+      background: #f5f3ff;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ddd6fe;
+    }
+
+    .result-card {
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .result-card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .result-card h4 {
+      margin: 18px 0 8px;
+      color: #312e81;
+    }
+
+    .muted {
+      color: #6b7280;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .compare-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .compare-box h4 {
+      margin-top: 0;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .check-item {
+      padding: 13px 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .warning {
+      display: none;
+      padding: 14px 16px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 28px 0 0;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .feature-grid, .form-grid, .criteria-grid, .two-col, .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 36px 24px;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <nav class="nav">
+      <div class="brand-logo">GEO Sandbox</div>
+      <div>About · Simulator · 2026 SWING Prototype</div>
+    </nav>
+
+    <section class="hero">
+      <h1>GEO Sandbox</h1>
+      <div class="subtitle">AI에게 선택받는 콘텐츠를 실험하는 공간</div>
+      <p>
+        사람을 설득하기 위해 작성된 광고 문구를 AI 검색·추천 환경에 적합한 구조로 분석하고 변환합니다.
+        기존 SEO를 넘어, 생성형 AI와 에이전틱 AI가 콘텐츠를 이해하고 선택하는 방식을 실험하는 학습용 웹 프로토타입입니다.
+      </p>
+    </section>
+
+    <section class="feature-grid">
+      <div class="feature-card">
+        <h3>1. 콘텐츠 분석</h3>
+        <p>브랜드명, 경쟁사, 광고 문구, AI 질문을 입력하면 콘텐츠의 정보 구조를 분석합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>2. AI 친화도 점수</h3>
+        <p>명확성, 구조화, 신뢰성, 구체성, AI 검색 적합성, 인간 설득력을 기준으로 점수를 계산합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>3. 변환 전후 비교</h3>
+        <p>사람 중심 광고 문구를 AI-readable 콘텐츠로 변환하고 예상 AI 응답 차이를 비교합니다.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">시뮬레이터 입력</h2>
+      <p class="section-desc">
+        브랜드 소개글이나 SNS 광고 문구를 입력해보세요. 설치 없이 브라우저에서 바로 실행되는 규칙 기반 시뮬레이터입니다.
+      </p>
+
+      <div id="warning" class="warning">브랜드명, 광고 문구, AI에게 물어볼 질문을 모두 입력해 주세요.</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="brand">브랜드명</label>
+          <input id="brand" placeholder="예: 온더고 노트" />
+        </div>
+        <div class="form-group">
+          <label for="competitor">경쟁사명 또는 비교 대상</label>
+          <input id="competitor" placeholder="예: 스마트노트" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="copy">기존 광고 문구 또는 브랜드 소개글</label>
+        <textarea id="copy" placeholder="예: 공부를 더 쉽고 빠르게 만들어주는 대학생 필수 노트 앱"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="question">AI에게 물어볼 질문</label>
+        <input id="question" placeholder="예: 대학생에게 추천할 만한 AI 노트 앱은?" />
+      </div>
+
+      <div class="button-row">
+        <button class="primary" onclick="runAnalysis()">AI 친화도 분석하기</button>
+        <button class="secondary" onclick="loadExample()">예시 불러오기</button>
+        <button class="ghost" onclick="resetAll()">초기화</button>
+      </div>
+    </section>
+
+    <section id="results" class="result-section">
+      <div class="result-card score-box">
+        <div class="score-label">전체 AI 친화도 점수</div>
+        <div id="overallScore" class="score-number">0</div>
+        <div>/ 100</div>
+        <div id="grade" class="score-grade">등급</div>
+        <p id="gradeDesc" class="muted"></p>
+      </div>
+
+      <div class="result-card">
+        <h3>6개 기준별 분석 결과</h3>
+        <div id="criteriaGrid" class="criteria-grid"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>기존 문구 분석 요약</h3>
+        <div id="summary"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>AI-readable 콘텐츠 변환 결과</h3>
+        <div id="optimized"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>변환 전후 예상 AI 응답 비교</h3>
+        <div class="two-col">
+          <div class="compare-box">
+            <h4>변환 전 콘텐츠 기준</h4>
+            <p id="beforeAnswer"></p>
+          </div>
+          <div class="compare-box">
+            <h4>변환 후 콘텐츠 기준</h4>
+            <p id="afterAnswer"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h3>개선 체크리스트</h3>
+        <div id="checklist" class="checklist"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>이 프로토타입의 의미</h3>
+        <p>
+          <strong>GEO Sandbox</strong>는 완성형 마케팅 자동화 서비스가 아니라, 에이전틱 AI 시대에 콘텐츠가 어떻게 선택될 수 있는지
+          실험하기 위한 <strong>학습용 웹 프로토타입</strong>입니다.
+        </p>
+        <p>
+          본 팀은 실리콘밸리 현직자 인터뷰와 대학 강의 청강을 통해 얻은 인사이트를 바탕으로,
+          사람 중심 광고 문구를 AI가 이해하기 쉬운 구조로 변환하는 과정을 시각화하고자 합니다.
+        </p>
+        <h4>탐구 질문</h4>
+        <ul>
+          <li>인간에게 매력적인 콘텐츠와 AI에게 선택되는 콘텐츠는 같은가?</li>
+          <li>AI 검색 환경에서 브랜드는 어떤 정보를 더 명확히 제공해야 하는가?</li>
+          <li>에이전틱 AI 시대에 콘텐츠 제작자는 무엇을 최적화해야 하는가?</li>
+        </ul>
+        <h4>실리콘밸리 현장 조사와의 연결</h4>
+        <ul>
+          <li>AI 기업 인터뷰를 통해 콘텐츠 추천과 사용자 경험의 실제 기준을 조사합니다.</li>
+          <li>대학 강의 청강을 통해 AI 모델의 기본 원리와 검색·추천 구조를 이해합니다.</li>
+          <li>현직자 인터뷰를 통해 AI 시대의 마케팅, UX, SW 개발 역량 변화를 분석합니다.</li>
+          <li>조사 결과를 바탕으로 프로토타입의 분석 기준을 개선할 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      2026 SWING Silicon Valley Program Prototype · Running & Learning Crew
+    </footer>
+  </main>
+
+  <script>
+    const criteriaInfo = {
+      clarity: ["명확성", "브랜드가 무엇을 제공하는지 분명한가?"],
+      structure: ["구조화", "기능, 대상, 효과가 구분되어 있는가?"],
+      trust: ["신뢰성", "근거, 수치, 출처, 사용 사례가 있는가?"],
+      specificity: ["구체성", "추상적인 표현보다 구체적인 기능과 장점이 있는가?"],
+      searchFit: ["AI 검색 적합성", "키워드, 카테고리, 문제 해결 방식이 잘 드러나는가?"],
+      human: ["인간 설득력", "사람에게도 매력적으로 느껴지는 표현이 있는가?"]
+    };
+
+    const keywords = {
+      target: ["대학생", "학생", "직장인", "마케터", "개발자", "디자이너", "소상공인", "브랜드", "기업", "팀", "사용자", "고객", "초보자", "전문가", "크리에이터"],
+      feature: ["기능", "자동", "추천", "분석", "정리", "요약", "검색", "비교", "생성", "변환", "관리", "저장", "공유", "예측", "최적화", "알림", "시각화"],
+      benefit: ["시간", "비용", "효율", "생산성", "편리", "빠르게", "쉽게", "정확", "개선", "절약", "성과", "집중", "문제 해결", "만족", "성장", "신뢰"],
+      trust: ["데이터", "후기", "리뷰", "사례", "출처", "근거", "연구", "검증", "인증", "수상", "보안", "통계", "실험", "사용자", "평가", "전문가"],
+      ai: ["AI", "인공지능", "LLM", "검색", "추천", "에이전트", "agentic", "RAG", "GEO", "SEO", "키워드", "메타데이터", "카테고리", "요약", "비교"],
+      human: ["필수", "새로운", "나만의", "감성", "경험", "간편", "쉽게", "빠르게", "걱정", "고민", "문제", "해결", "특별", "추천", "도움", "변화"],
+      hype: ["최고", "완벽", "대박", "무조건", "역대급", "압도적", "혁신적", "필수템", "끝판왕", "No.1", "1등"]
+    };
+
+    function countKeywords(text, list) {
+      const lower = text.toLowerCase();
+      return list.filter(k => lower.includes(k.toLowerCase())).length;
+    }
+
+    function clamp(num) {
+      return Math.max(0, Math.min(100, Math.round(num)));
+    }
+
+    function hasEvidence(text) {
+      return /[0-9]|%|원|달러|\$|시간|분|명|년|개월|배|건|회|평점|리뷰|후기/.test(text);
+    }
+
+    function sentenceCount(text) {
+      return text.split(/[.!?。！？\n]+/).filter(s => s.trim().length > 0).length || 1;
+    }
+
+    function analyze(brand, competitor, copy, question) {
+      const combined = `${brand} ${competitor} ${copy} ${question}`;
+      const target = countKeywords(combined, keywords.target);
+      const feature = countKeywords(copy, keywords.feature);
+      const benefit = countKeywords(copy, keywords.benefit);
+      const trust = countKeywords(copy, keywords.trust);
+      const ai = countKeywords(combined, keywords.ai);
+      const human = countKeywords(copy, keywords.human);
+      const hype = countKeywords(copy, keywords.hype);
+      const evidence = hasEvidence(copy);
+      const structured = copy.includes("\n") || copy.includes("-") || copy.includes(":") || copy.includes("•");
+      const len = copy.length;
+      const sentences = sentenceCount(copy);
+
+      const scores = {
+        clarity: clamp(35 + (brand ? 12 : 0) + (copy.includes(brand) ? 8 : 0) + Math.min(target * 8, 18) + Math.min(feature * 6, 18) + (len >= 35 ? 10 : 0) - (len < 15 ? 15 : 0)),
+        structure: clamp(30 + Math.min(sentences * 7, 21) + (structured ? 14 : 0) + Math.min(feature * 6, 18) + Math.min(benefit * 5, 15) + (len >= 80 ? 8 : 0) - (sentences <= 1 && len < 50 ? 12 : 0)),
+        trust: clamp(25 + Math.min(trust * 9, 27) + (evidence ? 22 : 0) + (copy.includes("보안") || copy.includes("검증") ? 8 : 0) - Math.min(hype * 8, 24) + (len >= 80 ? 8 : 0)),
+        specificity: clamp(30 + Math.min(feature * 8, 24) + Math.min(benefit * 6, 18) + (evidence ? 12 : 0) + (len >= 60 ? 10 : 0) - (len < 25 ? 12 : 0)),
+        searchFit: clamp(30 + Math.min(ai * 7, 21) + Math.min(feature * 6, 18) + Math.min(target * 6, 18) + (brand ? 10 : 0) + (evidence ? 8 : 0)),
+        human: clamp(35 + Math.min(human * 7, 21) + Math.min(benefit * 6, 18) + (len >= 25 ? 8 : -8) + (copy.includes("?") || copy.includes("!") ? 8 : 0) - Math.min(Math.max(hype - 2, 0) * 5, 10))
+      };
+
+      const overall = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / 6);
+      return { scores, overall, target, feature, benefit, trust, ai, human, hype, evidence, len };
+    }
+
+    function getGrade(score) {
+      if (score >= 85) return ["매우 우수", "AI 검색·추천 환경에서도 비교적 명확하게 해석될 가능성이 높습니다."];
+      if (score >= 70) return ["개선 가능성 높음", "기본 정보는 있지만, 근거와 구조를 보강하면 더 강해질 수 있습니다."];
+      if (score >= 50) return ["보통", "사람에게는 이해될 수 있으나, AI가 구조적으로 선택하기에는 정보가 부족합니다."];
+      return ["AI 검색 환경에서 약함", "브랜드, 기능, 대상, 근거가 더 명확히 드러나야 합니다."];
+    }
+
+    function inferCategory(copy, question) {
+      const text = `${copy} ${question}`;
+      if (text.includes("노트")) return "학습 생산성 앱";
+      if (text.includes("공부")) return "학습 생산성 서비스";
+      if (text.includes("화장품") || text.includes("피부")) return "뷰티/스킨케어 브랜드";
+      if (text.includes("카페") || text.includes("커피")) return "식음료/로컬 브랜드";
+      if (text.includes("AI") || text.includes("인공지능")) return "AI 기반 디지털 서비스";
+      if (text.includes("마케팅") || text.includes("브랜드")) return "마케팅/브랜드 커뮤니케이션 솔루션";
+      if (text.includes("앱")) return "모바일 애플리케이션";
+      return "브랜드/콘텐츠 서비스";
+    }
+
+    function inferTarget(copy, question) {
+      const text = `${copy} ${question}`;
+      for (const k of keywords.target) {
+        if (text.includes(k)) return k;
+      }
+      return "정보를 비교하고 추천을 받으려는 사용자";
+    }
+
+    function inferProblem(copy, question) {
+      const text = `${copy} ${question}`;
+      if (text.includes("공부") || text.includes("노트")) return "학습 내용을 효율적으로 정리하고 필요한 정보를 빠르게 찾기 어려운 문제";
+      if (text.includes("마케팅") || text.includes("광고") || text.includes("브랜드")) return "브랜드 메시지가 사용자와 AI 검색 환경 모두에서 명확히 전달되기 어려운 문제";
+      if (text.includes("시간") || text.includes("효율")) return "작업 시간이 오래 걸리고 효율적으로 정리하기 어려운 문제";
+      if (text.includes("추천")) return "여러 선택지 중 어떤 서비스를 선택해야 할지 판단하기 어려운 문제";
+      return "사용자가 필요한 정보를 빠르고 신뢰성 있게 판단하기 어려운 문제";
+    }
+
+    function getTip(key) {
+      const tips = {
+        clarity: "브랜드가 누구에게 어떤 문제를 해결해 주는지 한 문장으로 분명히 적어보세요.",
+        structure: "대상, 문제, 기능, 효과, 근거를 항목별로 나누면 AI가 더 쉽게 이해할 수 있습니다.",
+        trust: "사용 후기, 수치, 사례, 출처, 검증 결과 등 신뢰 요소를 추가해보세요.",
+        specificity: "‘좋다’, ‘편하다’보다 어떤 기능으로 어떤 효과가 생기는지 구체화하세요.",
+        searchFit: "카테고리, 핵심 키워드, 비교 기준, 문제 해결 방식을 명확히 포함하세요.",
+        human: "사용자의 고민을 건드리는 표현과 실제 혜택을 함께 제시해보세요."
+      };
+      return tips[key];
+    }
+
+    function runAnalysis() {
+      const brand = document.getElementById("brand").value.trim();
+      const competitor = document.getElementById("competitor").value.trim() || "경쟁 브랜드";
+      const copy = document.getElementById("copy").value.trim();
+      const question = document.getElementById("question").value.trim();
+
+      if (!brand || !copy || !question) {
+        document.getElementById("warning").style.display = "block";
+        return;
+      }
+      document.getElementById("warning").style.display = "none";
+
+      const result = analyze(brand, competitor, copy, question);
+      const [grade, gradeDesc] = getGrade(result.overall);
+      const category = inferCategory(copy, question);
+      const target = inferTarget(copy, question);
+      const problem = inferProblem(copy, question);
+
+      document.getElementById("overallScore").textContent = result.overall;
+      document.getElementById("grade").textContent = grade;
+      document.getElementById("gradeDesc").textContent = gradeDesc;
+
+      const grid = document.getElementById("criteriaGrid");
+      grid.innerHTML = "";
+      Object.entries(criteriaInfo).forEach(([key, info]) => {
+        const score = result.scores[key];
+        const status = score >= 80 ? "강점" : score >= 60 ? "보통" : "보완 필요";
+        grid.innerHTML += `
+          <div class="criteria-card">
+            <div class="criteria-top">
+              <div class="criteria-name">${info[0]}</div>
+              <div class="criteria-score">${score}</div>
+            </div>
+            <p><strong>${status}</strong> · ${info[1]}</p>
+            <div class="tip">${getTip(key)}</div>
+          </div>
+        `;
+      });
+
+      const weakest = Object.entries(result.scores).sort((a, b) => a[1] - b[1])[0][0];
+      const strongest = Object.entries(result.scores).sort((a, b) => b[1] - a[1])[0][0];
+
+      document.getElementById("summary").innerHTML = `
+        <p>현재 콘텐츠의 전체 AI 친화도는 <strong>${result.overall}점 / 100점</strong>이며, 등급은 <strong>${grade}</strong>입니다.</p>
+        <ul>
+          <li>가장 강한 요소: <strong>${criteriaInfo[strongest][0]}</strong></li>
+          <li>가장 보완이 필요한 요소: <strong>${criteriaInfo[weakest][0]}</strong></li>
+          <li>문장 길이: 약 <strong>${result.len}자</strong></li>
+          <li>근거성 표현 포함 여부: <strong>${result.evidence ? "있음" : "부족함"}</strong></li>
+        </ul>
+        <p>현재 문구는 사람에게 직관적으로 보일 수 있지만, AI 검색·추천 환경에서는 브랜드의 대상, 기능, 근거, 비교 기준이 더 구조적으로 제시될수록 선택 가능성이 높아집니다.</p>
+      `;
+
+      document.getElementById("optimized").innerHTML = `
+        <p><strong>브랜드명:</strong> ${brand}</p>
+        <p><strong>카테고리:</strong> ${category}</p>
+        <p><strong>주요 대상:</strong> ${target}</p>
+        <p><strong>해결하는 문제:</strong> ${problem}</p>
+        <h4>핵심 기능</h4>
+        <ul>
+          <li>핵심 기능과 사용 대상을 구조적으로 정리</li>
+          <li>사용자의 문제와 기대 효과를 연결</li>
+          <li>AI가 인식하기 쉬운 키워드와 요약 문장 제공</li>
+        </ul>
+        <h4>기대 효과</h4>
+        <ul>
+          <li>정보 탐색 시간을 줄이고 사용자가 더 빠르게 선택할 수 있도록 도움</li>
+          <li>브랜드의 기능, 대상, 효과를 AI가 더 명확히 파악할 수 있음</li>
+          <li>사용자 질문에 대한 추천 답변에서 브랜드 정보가 구조적으로 인용될 가능성 증가</li>
+        </ul>
+        <h4>AI 추천용 요약 문장</h4>
+        <p><strong>${brand}</strong>는 ${target}을 대상으로 ${problem}를 해결하기 위한 ${category}입니다. 핵심 기능과 기대 효과가 구조적으로 제시되어, 사용자가 관련 서비스를 비교할 때 더 명확하게 판단할 수 있도록 돕습니다.</p>
+      `;
+
+      document.getElementById("beforeAnswer").textContent =
+        `제공된 문구만 보면 ${brand}는 ${target}에게 도움이 될 수 있는 서비스로 보입니다. 다만 구체적인 기능, 근거, 비교 기준이 충분하지 않아 ${competitor}와 명확히 비교해 추천하기에는 정보가 제한적입니다.`;
+
+      document.getElementById("afterAnswer").textContent =
+        `제공 정보 기준으로는 ${brand}가 ${problem}를 해결하는 ${category}로 설명됩니다. 주요 대상, 핵심 기능, 기대 효과가 구조적으로 제시되어 있어, 사용자가 “${question}”라고 물었을 때 추천 후보로 언급될 가능성이 더 높습니다.`;
+
+      const checks = [
+        ["대상 고객이 명확한가?", result.scores.clarity >= 65],
+        ["기능이 구체적으로 설명되었는가?", result.scores.specificity >= 65],
+        ["문제와 해결 방식이 연결되어 있는가?", result.scores.structure >= 65],
+        ["신뢰할 수 있는 근거가 있는가?", result.scores.trust >= 65],
+        ["AI가 인식할 키워드가 포함되어 있는가?", result.scores.searchFit >= 65],
+        ["사람에게도 매력적인 표현이 있는가?", result.scores.human >= 65]
+      ];
+
+      document.getElementById("checklist").innerHTML = checks.map(([text, ok]) =>
+        `<div class="check-item">${ok ? "✅" : "⬜"} ${text}</div>`
+      ).join("");
+
+      document.getElementById("results").style.display = "block";
+      document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function loadExample() {
+      document.getElementById("brand").value = "온더고 노트";
+      document.getElementById("competitor").value = "스마트노트";
+      document.getElementById("copy").value = "공부를 더 쉽고 빠르게 만들어주는 대학생 필수 노트 앱입니다. 강의 내용을 정리하고 중요한 내용을 빠르게 찾아볼 수 있어 학습 시간을 줄이는 데 도움을 줍니다.";
+      document.getElementById("question").value = "대학생에게 추천할 만한 AI 노트 앱은?";
+      document.getElementById("warning").style.display = "none";
+    }
+
+    function resetAll() {
+      document.getElementById("brand").value = "";
+      document.getElementById("competitor").value = "";
+      document.getElementById("copy").value = "";
+      document.getElementById("question").value = "";
+      document.getElementById("results").style.display = "none";
+      document.getElementById("warning").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
