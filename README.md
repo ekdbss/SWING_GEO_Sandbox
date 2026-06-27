@@ -1,24 +1,44 @@
-# GEO Sandbox Static Version
+# AI-Friendly Content Framework Lab
 
-이 버전은 설치가 필요 없는 단일 HTML 프로토타입입니다.
+Streamlit 기반의 교육 및 연구용 웹 프로토타입입니다. 이 프로젝트는 실제 AI 검색 알고리즘을 구현하거나 재현하지 않고, 연구팀이 제안한 **AI-Friendly Content Framework**를 체험하고 시각화하는 데 목적이 있습니다.
+
+## 핵심 기능
+
+- 프로젝트 소개와 연구 진행 과정 시각화
+- AI-Friendly Content Framework 규칙 소개
+- 콘텐츠 입력 기반 AI Readiness Score 계산
+- Radar, Gauge, Bar Chart 기반 점수 시각화
+- Rule Check 체크리스트와 개선 제안
+- 더미 브랜드 비교
+- 전문가 인터뷰 결과 반영을 위한 Placeholder UI
 
 ## 실행 방법
 
-1. `index.html` 파일을 더블클릭합니다.
-2. 브라우저에서 바로 웹페이지가 열립니다.
-3. `예시 불러오기`를 누른 뒤 `AI 친화도 분석하기`를 누르면 결과가 나옵니다.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Cursor에서 실행하는 방법
+## 프로젝트 구조
 
-1. Cursor에서 새 폴더를 엽니다.
-2. `index.html` 파일을 만듭니다.
-3. 제공된 HTML 코드를 그대로 붙여넣고 저장합니다.
-4. 파일 탐색기에서 `index.html`을 더블클릭합니다.
+```text
+app.py
+pages/
+components/
+framework/
+utils/
+data/
+assets/
+```
 
-## 특징
+## Framework 수정 위치
 
-- Python 설치 필요 없음
-- pip install 필요 없음
-- npm install 필요 없음
-- 외부 API 필요 없음
-- 발표/계획서 캡처용으로 바로 사용 가능
+- 규칙과 가중치: `framework/rules.py`
+- 점수 계산 로직: `framework/scoring.py`
+- 개선 제안 문구: `framework/recommendations.py`
+- 브랜드 비교 더미 데이터: `data/brand_benchmark.csv`
+
+## 연구상 주의 문구
+
+웹사이트의 모든 점수와 설명은 **우리 연구팀이 제안한 연구 목적의 평가 기준**입니다. 실제 AI 검색, 추천, 랭킹 시스템의 판단 결과를 의미하지 않습니다.
+
