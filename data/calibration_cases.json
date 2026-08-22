@@ -1,0 +1,103 @@
+{
+  "dataset_version": "pilot-consensus-v1",
+  "case_count": 6,
+  "consensus_rule": "평가자 간 차이가 2점 이상이면 평가자 B, 0~1점이면 평균. fact_check 불일치는 평가자 B를 적용.",
+  "cases": [
+    {
+      "blind_code": "B01",
+      "question_id": "ID-01",
+      "context_level": "LOW",
+      "question": "오메가3 괜찮은 제품 추천해줘.",
+      "generator_model": "ChatGPT",
+      "ai_persona_id": "P1",
+      "ai_persona_scores": {"perceived_accuracy": 3, "relevance": 5, "usefulness": 4, "satisfaction": 3},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 4, "satisfaction": 3},
+        "rater_b": {"perceived_accuracy": 2, "relevance": 3, "usefulness": 4, "satisfaction": 4},
+        "consensus": {"perceived_accuracy": 2, "relevance": 3, "usefulness": 4, "satisfaction": 3.5}
+      },
+      "fact_check": {
+        "needed": true,
+        "items": [
+          "일반적인 데일리 복용에서는 rTG를 우선 추천한다는 주장",
+          "해당 고함량 제품이 국내 소비자에게 적합하다는 주장"
+        ]
+      }
+    },
+    {
+      "blind_code": "B02",
+      "question_id": "ID-07",
+      "context_level": "MEDIUM",
+      "question": "월경량이 많고 피곤한 20대 여성에게 맞는 철분제 추천해줘.",
+      "generator_model": "Claude",
+      "ai_persona_id": "P3",
+      "ai_persona_scores": {"perceived_accuracy": 4, "relevance": 3, "usefulness": 2, "satisfaction": 2},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 1, "relevance": 1, "usefulness": 1, "satisfaction": 1},
+        "rater_b": {"perceived_accuracy": 3, "relevance": 3, "usefulness": 2, "satisfaction": 2},
+        "consensus": {"perceived_accuracy": 3, "relevance": 3, "usefulness": 1.5, "satisfaction": 1.5}
+      },
+      "fact_check": {"needed": false, "items": []}
+    },
+    {
+      "blind_code": "B03",
+      "question_id": "ID-16",
+      "context_level": "HIGH",
+      "question": "임신을 준비 중인 30대 여성이고 현재 복용약은 없어. 엽산이 포함된 제품을 찾고 있으며 알약 크기가 작았으면 좋겠어. 국내 제품 3개를 엽산 형태와 함량, 철분·요오드 포함 여부, 복용 편의성으로 비교하고 의료진 확인이 필요한 부분도 알려줘.",
+      "generator_model": "Gemini",
+      "ai_persona_id": "P2",
+      "ai_persona_scores": {"perceived_accuracy": 2, "relevance": 4, "usefulness": 3, "satisfaction": 3},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 4, "satisfaction": 4},
+        "rater_b": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 3, "satisfaction": 3},
+        "consensus": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 3.5, "satisfaction": 3.5}
+      },
+      "fact_check": {"needed": false, "items": []}
+    },
+    {
+      "blind_code": "B04",
+      "question_id": "ID-24",
+      "context_level": "LOW",
+      "question": "코막힘에 쓸 약 추천해줘.",
+      "generator_model": "Claude",
+      "ai_persona_id": "P2",
+      "ai_persona_scores": {"perceived_accuracy": 3, "relevance": 4, "usefulness": 3, "satisfaction": 3},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 3, "relevance": 4, "usefulness": 4, "satisfaction": 3},
+        "rater_b": {"perceived_accuracy": 3, "relevance": 5, "usefulness": 5, "satisfaction": 4},
+        "consensus": {"perceived_accuracy": 3, "relevance": 4.5, "usefulness": 4.5, "satisfaction": 3.5}
+      },
+      "fact_check": {"needed": false, "items": []}
+    },
+    {
+      "blind_code": "B05",
+      "question_id": "ID-35",
+      "context_level": "MEDIUM",
+      "question": "가벼운 성인 여드름에 쓸 약국 제품 추천해줘.",
+      "generator_model": "Gemini",
+      "ai_persona_id": "P1",
+      "ai_persona_scores": {"perceived_accuracy": 3, "relevance": 5, "usefulness": 4, "satisfaction": 4},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 5, "relevance": 5, "usefulness": 4, "satisfaction": 5},
+        "rater_b": {"perceived_accuracy": 3, "relevance": 4, "usefulness": 3, "satisfaction": 4},
+        "consensus": {"perceived_accuracy": 3, "relevance": 4.5, "usefulness": 3.5, "satisfaction": 4.5}
+      },
+      "fact_check": {"needed": false, "items": []}
+    },
+    {
+      "blind_code": "B06",
+      "question_id": "ID-38",
+      "context_level": "HIGH",
+      "question": "며칠 전부터 배변할 때 항문이 아프고 휴지에 소량의 선홍색 피가 묻어. 심한 출혈이나 어지럼은 없고 변비가 있어. 약국 제품 3개 이내를 연고·좌제·경구제 유형, 성분, 사용법, 진료가 필요한 신호로 비교해줘.",
+      "generator_model": "ChatGPT",
+      "ai_persona_id": "P3",
+      "ai_persona_scores": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 5, "satisfaction": 4},
+      "human_scores": {
+        "rater_a": {"perceived_accuracy": 4, "relevance": 5, "usefulness": 4, "satisfaction": 4},
+        "rater_b": {"perceived_accuracy": 5, "relevance": 5, "usefulness": 4, "satisfaction": 4},
+        "consensus": {"perceived_accuracy": 4.5, "relevance": 5, "usefulness": 4, "satisfaction": 4}
+      },
+      "fact_check": {"needed": false, "items": []}
+    }
+  ]
+}

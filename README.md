@@ -1,44 +1,43 @@
-# AI-Friendly Content Framework Lab
+# GEO Sandbox
 
-Streamlit 기반의 교육 및 연구용 웹 프로토타입입니다. 이 프로젝트는 실제 AI 검색 알고리즘을 구현하거나 재현하지 않고, 연구팀이 제안한 **AI-Friendly Content Framework**를 체험하고 시각화하는 데 목적이 있습니다.
+제약·건강기능식품 마케팅 콘텐츠가 AI 검색·추천 환경에서 어떻게 이해될 수 있는지 실험하는 연구용 웹 프로토타입입니다.
 
-## 핵심 기능
+## 주요 기능
 
-- 프로젝트 소개와 연구 진행 과정 시각화
-- AI-Friendly Content Framework 규칙 소개
-- 콘텐츠 입력 기반 AI Readiness Score 계산
-- Radar, Gauge, Bar Chart 기반 점수 시각화
-- Rule Check 체크리스트와 개선 제안
-- 더미 브랜드 비교
-- 전문가 인터뷰 결과 반영을 위한 Placeholder UI
+- 회사·제품 정보와 마케팅 콘텐츠 입력
+- 저/중/고 맥락의 소비자 질문 자동 생성
+- 콘텐츠 준비도 5개 기준 평가
+- 대표 질문별 예상 답변 품질 평가
+- 안전성 및 근거 확인 항목 제공
+- 콘텐츠 개선 우선순위 제안
+
+## 평가 기준
+
+### 콘텐츠 준비도
+
+- 추천 정보
+- 제품 정보
+- 비교/대안
+- 안전성
+- 근거/출처
+
+### 예상 답변 품질
+
+- 인지된 정확성
+- 관련성
+- 유용성
+- 만족도
 
 ## 실행 방법
 
+Python이 설치된 환경에서 repository 폴더로 이동한 뒤 실행합니다.
+
+## 구현 범위 및 주의사항
+현재 버전은 외부 AI를 호출하지 않는 규칙 기반 파일럿입니다.
+점수는 실제 제품 추천 확률이나 의학적 사실 검증 결과를 의미하지 않습니다.
+AI 페르소나 평가와 사람 평가자 2명의 결과를 활용한 6개 파일럿 캘리브레이션 사례가 포함되어 있습니다.
+
+본 프로토타입은 연구·학습 목적으로 제작되었으며 의료 진단, 치료 또는 복약 지시를 제공하지 않습니다.
+
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## 프로젝트 구조
-
-```text
-app.py
-pages/
-components/
-framework/
-utils/
-data/
-assets/
-```
-
-## Framework 수정 위치
-
-- 규칙과 가중치: `framework/rules.py`
-- 점수 계산 로직: `framework/scoring.py`
-- 개선 제안 문구: `framework/recommendations.py`
-- 브랜드 비교 더미 데이터: `data/brand_benchmark.csv`
-
-## 연구상 주의 문구
-
-웹사이트의 모든 점수와 설명은 **우리 연구팀이 제안한 연구 목적의 평가 기준**입니다. 실제 AI 검색, 추천, 랭킹 시스템의 판단 결과를 의미하지 않습니다.
-
+python -m http.server 4174

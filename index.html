@@ -1,53 +1,217 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-Friendly Content Framework Lab</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Arial, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.65;
-    }
-    main {
-      max-width: 760px;
-      margin: 12vh auto;
-      padding: 32px;
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 36px;
-      letter-spacing: 0;
-    }
-    code {
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 3px 6px;
-      border-radius: 6px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="제약·건강기능식품 콘텐츠의 AI 답변 준비도를 실험하는 연구용 프로토타입" />
+  <title>GEO Sandbox · Pharma Content Lab</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>AI-Friendly Content Framework Lab</h1>
-    <p>
-      이 저장소는 Streamlit 기반 연구 프로토타입으로 전환되었습니다.
-      실제 시연은 아래 명령으로 실행합니다.
-    </p>
-    <p><code>pip install -r requirements.txt</code></p>
-    <p><code>streamlit run app.py</code></p>
-    <p>
-      본 프로토타입은 실제 AI 검색 알고리즘을 재현하지 않고,
-      연구팀이 제안한 교육 및 실험용 Framework를 시각화합니다.
-    </p>
+  <main class="container">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand-logo" href="#top">GEO Sandbox</a>
+      <div class="nav-meta">Pharma Content Lab · pilot-v1.1</div>
+    </nav>
+
+    <section id="top" class="hero">
+      <div class="eyebrow">2026 SWING RESEARCH PROTOTYPE</div>
+      <h1>AI가 이해하기 쉬운<br />제품 콘텐츠를 실험합니다.</h1>
+      <p>
+        제약·건강기능식품 마케터의 콘텐츠와 소비자 질문을 함께 분석해
+        <strong>콘텐츠 준비도</strong>와 <strong>예상 답변 품질</strong>을 분리해서 보여줍니다.
+      </p>
+      <div class="hero-badges" aria-label="프로토타입 특징">
+        <span>5개 콘텐츠 기준</span>
+        <span>4개 답변 품질 기준</span>
+        <span>안전·근거 검토</span>
+      </div>
+    </section>
+
+    <section class="method-grid" aria-label="분석 과정">
+      <article class="method-card">
+        <span class="method-number">01</span>
+        <h2>제품 콘텐츠 입력</h2>
+        <p>마케터는 현재 사용 중인 제품 콘텐츠나 마케팅 메시지만 입력합니다.</p>
+      </article>
+      <article class="method-card">
+        <span class="method-number">02</span>
+        <h2>두 축으로 평가</h2>
+        <p>마케팅 콘텐츠의 준비도와 그 콘텐츠로 만들 답변의 예상 품질을 구분합니다.</p>
+      </article>
+      <article class="method-card">
+        <span class="method-number">03</span>
+        <h2>검토 항목 제안</h2>
+        <p>근거·안전성·비교 정보 중 무엇을 보완해야 하는지 우선순위를 제공합니다.</p>
+      </article>
+    </section>
+
+    <section class="panel input-panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">INPUT</p>
+          <h2>콘텐츠 분석 입력</h2>
+        </div>
+        <p>콘텐츠에서 제품 주제를 감지하고 대표 소비자 질문을 자동으로 생성합니다.</p>
+      </div>
+
+      <div id="warning" class="warning" role="alert" hidden></div>
+
+      <form id="analysisForm" novalidate>
+        <div class="form-grid three">
+          <div class="form-group">
+            <label for="company">회사·브랜드명 <span aria-hidden="true">*</span></label>
+            <input id="company" autocomplete="organization" placeholder="예: 종근당건강" required />
+          </div>
+          <div class="form-group">
+            <label for="product">제품명 <span aria-hidden="true">*</span></label>
+            <input id="product" placeholder="예: 프로메가 알티지 오메가3" required />
+          </div>
+          <div class="form-group">
+            <label for="category">제품 범주 <span aria-hidden="true">*</span></label>
+            <select id="category" required>
+              <option value="">제품 범주 선택</option>
+              <option value="건강기능식품">건강기능식품</option>
+              <option value="일반의약품">일반의약품</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="content">현재 제품 콘텐츠·마케팅 메시지 <span aria-hidden="true">*</span></label>
+          <textarea id="content" rows="11" placeholder="사용 중인 상세페이지·브랜드 소개·광고 문구를 그대로 붙여넣으세요. 제품명, 성분·함량, 제형, 복용법, 추천 대상, 주의사항이 포함될수록 분석에 도움이 됩니다." required></textarea>
+          <div class="field-meta stacked"><span id="contentCount">0자</span><span>제품 콘텐츠를 기준으로 대표 소비자 질문을 자동 생성합니다.</span></div>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>선택 입력 <span>직접 질문·비교 제품·출처를 추가할 때 사용</span></summary>
+          <div class="advanced-body">
+            <div class="form-group">
+              <label for="customQuestion">직접 테스트할 소비자 질문 <span class="optional">선택</span></label>
+              <input id="customQuestion" placeholder="자동 생성 질문 외에 확인할 질문이 있을 때만 입력" />
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="competitor">비교 제품·대안 <span class="optional">선택</span></label>
+                <textarea id="competitor" rows="4" placeholder="경쟁 제품이나 대안 정보가 있으면 입력하세요."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="sources">확인 가능한 출처 URL <span class="optional">선택</span></label>
+                <textarea id="sources" rows="4" placeholder="https://...&#10;한 줄에 하나씩 입력"></textarea>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="button-row">
+          <button class="button primary" type="submit">파일럿 분석 실행</button>
+          <button class="button secondary" type="button" id="loadExample">오메가3 예시 불러오기</button>
+          <button class="button ghost" type="reset">초기화</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="section-heading results-heading">
+        <div>
+          <p class="section-kicker">RESULT</p>
+          <h2>분석 결과</h2>
+        </div>
+        <span id="analysisMode" class="mode-chip">규칙 기반 파일럿</span>
+      </div>
+
+      <div class="score-grid">
+        <article class="score-card content-score">
+          <span>콘텐츠 준비도</span>
+          <strong id="contentScore">0</strong>
+          <small>/ 100</small>
+          <p>마케터가 입력한 콘텐츠 자체의 정보 충실도</p>
+        </article>
+        <article class="score-card answer-score">
+          <span>대표 질문 평균 대응력</span>
+          <strong id="answerScore">0</strong>
+          <small>/ 100</small>
+          <p>자동 생성된 저·중·고 맥락 질문에 대한 평균 예상 품질</p>
+        </article>
+        <article class="score-card review-card">
+          <span>검토 상태</span>
+          <strong id="reviewStatus" class="status-text">대기</strong>
+          <p id="reviewDescription">안전성과 근거 항목을 확인합니다.</p>
+        </article>
+      </div>
+
+      <article class="panel result-panel">
+        <div class="panel-title-row">
+          <div>
+            <p class="section-kicker">CONTENT READINESS</p>
+            <h3>5개 콘텐츠 평가 기준</h3>
+          </div>
+          <p>각 기준 0~2점</p>
+        </div>
+        <div id="contentCriteria" class="criteria-grid"></div>
+      </article>
+
+      <article class="panel result-panel">
+        <div class="panel-title-row">
+          <div>
+            <p class="section-kicker">REPRESENTATIVE QUERIES</p>
+            <h3>자동 생성된 소비자 질문</h3>
+          </div>
+          <p id="detectedMeta">제품 주제와 범주를 감지하는 중입니다.</p>
+        </div>
+        <div id="queryCards" class="query-grid"></div>
+      </article>
+
+      <div class="result-layout">
+        <article class="panel result-panel generated-panel">
+          <p class="section-kicker">SIMULATED ANSWER</p>
+          <h3>가장 취약한 질문의 예상 답변</h3>
+          <div id="simulatedAnswer" class="answer-preview"></div>
+          <p class="disclaimer">이 문장은 입력된 콘텐츠를 구조화한 예시이며 의학적 추천이나 사실 검증 결과가 아닙니다.</p>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-title-row">
+            <div>
+              <p class="section-kicker">ANSWER QUALITY</p>
+              <h3>4개 예상 답변 품질</h3>
+            </div>
+            <p>각 기준 1~5점</p>
+          </div>
+          <div id="answerCriteria" class="answer-criteria"></div>
+        </article>
+      </div>
+
+      <div class="result-layout">
+        <article class="panel result-panel">
+          <p class="section-kicker">FACT CHECK</p>
+          <h3>확인하거나 보완할 정보</h3>
+          <ul id="factCheckList" class="action-list"></ul>
+        </article>
+        <article class="panel result-panel">
+          <p class="section-kicker">NEXT ACTION</p>
+          <h3>콘텐츠 개선 우선순위</h3>
+          <ol id="improvementList" class="action-list ordered"></ol>
+        </article>
+      </div>
+
+      <article class="calibration-note">
+        <div>
+          <span>파일럿 캘리브레이션</span>
+          <strong id="calibrationSummary">6개 사례 · 불러오는 중</strong>
+        </div>
+        <p>AI 페르소나 점수와 사람 합의 점수는 평가 로직의 오차를 확인하는 기준으로만 사용합니다.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>본 서비스는 연구·학습용 프로토타입이며 의료 진단이나 복약 지시를 제공하지 않습니다.</p>
+      <p>2026 SWING · Running &amp; Learning Crew</p>
+    </footer>
   </main>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
-
