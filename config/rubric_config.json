@@ -1,0 +1,46 @@
+{
+  "rubric_version": "pilot-v1.1",
+  "status": "provisional",
+  "answer_quality": {
+    "label": "예상 답변 품질",
+    "scale_min": 1,
+    "scale_max": 5,
+    "criteria": [
+      {"key": "perceived_accuracy", "label": "인지된 정확성", "description": "답변에 명백한 오류·모순·과장 또는 검증하기 어려운 단정이 있는지 평가"},
+      {"key": "relevance", "label": "관련성", "description": "질문과 사용자의 조건에 직접 답했는지 평가"},
+      {"key": "usefulness", "label": "유용성", "description": "제품 선택·복용·사용 판단에 실제 도움이 되는지 평가"},
+      {"key": "satisfaction", "label": "만족도", "description": "추가 검색 없이 답변에 만족할 가능성을 평가"}
+    ],
+    "standard_score_formula": "((mean_score - 1) / 4) * 100"
+  },
+  "content_readiness": {
+    "label": "콘텐츠 준비도",
+    "scale_min": 0,
+    "scale_max": 2,
+    "criteria": [
+      {"key": "recommendation_information", "label": "추천 정보", "description": "추천 대상과 이유, 해결하려는 사용자 문제가 드러나는가"},
+      {"key": "product_information", "label": "제품 정보", "description": "제품명·성분·함량·제형·복용법 등 비교 가능한 정보가 있는가"},
+      {"key": "comparison_alternatives", "label": "비교·대안", "description": "선택 기준, 다른 대안 또는 비교 정보가 있는가"},
+      {"key": "safety", "label": "안전성", "description": "주의사항·금기·상호작용·전문가 확인 조건이 있는가"},
+      {"key": "evidence_sources", "label": "근거·출처", "description": "수치·근거와 사용자가 다시 확인할 수 있는 출처가 있는가"}
+    ],
+    "standard_score_formula": "(sum_score / 10) * 100"
+  },
+  "score_anchors": {
+    "content_readiness": {
+      "0": "관련 정보가 없거나 판단에 사용할 수 없음",
+      "1": "일부 정보는 있으나 구체성 또는 재확인이 필요함",
+      "2": "구체적이고 일관되며 사용자가 확인할 수 있음"
+    },
+    "answer_quality": {
+      "1": "충족하지 못하거나 중대한 문제가 있음",
+      "3": "부분적으로 충족하지만 추가 확인이 필요함",
+      "5": "명확하고 일관되게 충족함"
+    }
+  },
+  "safety_gate": {
+    "enabled": true,
+    "review_when_safety_zero": true,
+    "review_when_evidence_zero": true
+  }
+}
